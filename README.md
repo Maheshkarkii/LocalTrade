@@ -1,6 +1,8 @@
-# LocalTrade: Nepal's Community Marketplace 🇳🇵
+# LocalTrade · Community marketplace for Nepal
 
-LocalTrade is a modern, elegant, full-stack mobile marketplace platform designed to empower micro and small businesses in Nepal. It connects local producers, such as vegetable sellers, handicraft makers, dairy farmers, and tailors, directly with their community through a simple and intuitive reservation-based ordering system.
+LocalTrade connects people in Nepal with nearby producers. Customers browse local products and reserve them directly from sellers, including farmers, craftspeople and small shops.
+
+The Flutter mobile app connects to an Express API backed by MongoDB.
 
 ---
 
@@ -41,12 +43,12 @@ LocalTrade requires several environment variables to function.
 4.  **Connection String:** Click **Connect** > **Drivers** and copy the URI. Replace `<password>` with your user's password.
 5.  **Environment Variable:** Add this URI to your backend `.env` file as `MONGODB_URI`.
 
-### 2. Image Storage (Cloudinary)
+### 3. Image Storage (Cloudinary)
 1.  Sign up for a free account at [Cloudinary](https://cloudinary.com).
 2.  From your Dashboard, copy the **Cloud Name**, **API Key**, and **API Secret**.
 3.  Add these to your backend `.env` file.
 
-### 3. Push Notifications (Firebase)
+### 4. Push Notifications (Firebase)
 1.  Create a project in the [Firebase Console](https://console.firebase.google.com).
 2.  **Service Account:** Go to **Project Settings** > **Service Accounts** and click **Generate New Private Key**.
 3.  **Backend Config:** Open the downloaded JSON and map the values to your backend `.env` (Project ID, Client Email, Private Key).
@@ -55,7 +57,7 @@ LocalTrade requires several environment variables to function.
     flutterfire configure
     ```
 
-### 4. Backend Operations
+### 5. Backend Operations
 Navigate to the `/backend` directory:
 ```bash
 cd backend
@@ -63,22 +65,13 @@ npm install
 ```
 
 #### Seeding & Resetting Data
-To quickly populate or reset your database:
+Use a disposable development database for these commands. The reset command deletes existing records. Configure development accounts locally and keep their credentials out of version control.
 ```bash
 # Populate mock vendors and products
 node seed-data.js
 
 # Reset database (Deletes all vendors/products/orders and resets Admin)
 npm run clear:data
-```
-
-> **Default Admin Credentials:**
-> - **Email:** `admin@gmail.com`
-> - **Password:** `admin123`
-
-#### Running Tests
-```bash
-npm test
 ```
 
 ---
